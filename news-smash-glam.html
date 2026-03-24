@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smash &amp; Glam — Le Bal de Fin de Saison · Tchalou Volley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<style>
+/* ── SMASH & GLAM PAGE ── */
+.article-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 100px 32px 80px;
+}
+.article-hero {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 40px;
+  margin-bottom: 48px;
+}
+.article-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.article-tag {
+  font-family: 'Oswald', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(238,213,42,.1);
+  border: 1px solid rgba(238,213,42,.25);
+  border-radius: 2px;
+  padding: 4px 12px;
+}
+.article-date {
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.article-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 5vw, 52px);
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.article-title b { color: var(--gold); }
+.article-lead {
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.75);
+  max-width: 680px;
+}
+.article-img-main {
+  width: 100%;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  display: block;
+  margin-bottom: 48px;
+}
+.article-section {
+  margin-bottom: 56px;
+}
+.article-section-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.article-section-label::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.article-section-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.article-section-title b { color: var(--gold); }
+.article-text {
+  font-size: 14.5px;
+  color: rgba(255,255,255,.75);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.article-text strong { color: var(--white); font-weight: 600; }
+.article-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 52px 0;
+}
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 36px;
+  transition: color .2s;
+}
+.article-back:hover { color: var(--gold); }
+
+/* Tarifs */
+.tarifs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.tarif-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tarif-label {
+  font-size: 13px;
+  color: rgba(255,255,255,.65);
+}
+.tarif-price {
+  font-family: 'Oswald', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.tarif-price span {
+  font-size: 14px;
+  color: rgba(255,255,255,.5);
+  font-weight: 400;
+}
+.tarif-card.free .tarif-price { color: #4ade80; }
+
+/* CTA inscription */
+.cta-inscription {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold);
+  color: #000;
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  border-radius: 4px;
+  margin-top: 24px;
+  transition: opacity .2s, transform .2s;
+}
+.cta-inscription:hover { opacity: .88; transform: translateY(-2px); }
+
+/* Infos bloc */
+.info-bloc {
+  background: linear-gradient(135deg, rgba(1,14,42,.9) 0%, rgba(1,32,96,.7) 100%);
+  border: 1px solid rgba(238,213,42,.25);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--r);
+  padding: 28px 28px;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.info-item-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.info-item-value {
+  font-size: 14px;
+  color: rgba(255,255,255,.85);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .article-wrap { padding: 88px 20px 60px; }
+  .tarifs-grid { grid-template-columns: 1fr 1fr; }
+  .info-bloc { grid-template-columns: 1fr; gap: 16px; }
+}
+</style>
+</head>
+<body data-page="news">
+
+<nav id="nav">
+  <a class="nav-brand" href="index.html">
+    <img src="images/logo-header.png" alt="Tchalou Volley" style="height:44px;width:auto;object-fit:contain;display:block;">
+  </a>
+  <ul class="nav-menu">
+    <li><a data-page="home" href="index.html">Home</a></li>
+    <li><a data-page="club" href="club.html">Le Club</a></li>
+    <li class="nav-dropdown">
+      <a data-page="liga" href="equipe-liga.html" class="nav-dropdown-toggle">LigA <span class="nav-arrow">›</span></a>
+      <ul class="nav-submenu nav-submenu--liga">
+        <li><a href="calendrier.html">📅 Calendrier &amp; Résultats</a></li>
+        <li><a href="equipe-liga.html">👥 L&apos;équipe</a></li>
+      </ul>
+    </li>
+    <li class="nav-dropdown">
+      <a data-page="equipes" href="#" class="nav-dropdown-toggle">Les équipes <span class="nav-arrow">›</span></a>
+      <ul class="nav-submenu">
+        <li><a href="equipe-nationale2.html">Nationale 2</a></li>
+        <li><a href="equipe-nationale3.html">Nationale 3</a></li>
+        <li><a href="equipe-promotion.html">Promotion</a></li>
+        <li><a href="equipe-provinciale2.html">Provinciale 2</a></li>
+        <li><a href="equipe-provinciale4a.html">Provinciale 4 A</a></li>
+        <li><a href="equipe-provinciale4b.html">Provinciale 4 B</a></li>
+        <li><a href="equipe-provinciale4c.html">Provinciale 4 C</a></li>
+      </ul>
+    </li>
+    <li><a data-page="news" href="news-semaine.html">News</a></li>
+    <li><a data-page="sponsors" href="business.html">Business</a></li>
+    <li><a data-page="contact" href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <a class="nav-fb" href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" aria-label="Facebook Tchalou Volley">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  </a>
+</nav>
+
+<div class="article-wrap">
+
+  <a class="article-back" href="index.html">← Retour à l'accueil</a>
+
+  <!-- ── HERO ── -->
+  <div class="article-hero">
+    <div class="article-eyebrow">
+      <span class="article-tag">Événement</span>
+      <span class="article-date">24 mars 2026</span>
+    </div>
+    <h1 class="article-title">Smash &amp; <b>Glam</b><br>Le Bal de Fin de Saison</h1>
+    <p class="article-lead">
+      Le compte à rebours est lancé ! La soirée de fin de saison de Tchalou Volley se tiendra au <strong>Garage Pasture</strong>. Réservez vite — les places sont limitées et la date limite est le <strong>31 mars 2026</strong>.
+    </p>
+  </div>
+
+  <!-- ── AFFICHE ── -->
+  <img class="article-img-main" src="images/news/smash-glam.jpg" alt="Smash &amp; Glam — Le Bal de Fin de Saison de Tchalou">
+
+  <!-- ── SECTION 1 : INFOS ── -->
+  <div class="article-section">
+    <div class="article-section-label">Informations pratiques</div>
+    <h2 class="article-section-title">Tout ce qu'il faut <b>savoir</b></h2>
+
+    <p class="article-text">
+      Un événement <strong>privé</strong> réservé à nos joueuses, aux membres du club et à leurs familles. L'engouement est déjà au rendez-vous — de nombreux membres ont validé leur présence. Ne tardez pas !
+    </p>
+
+    <div class="info-bloc">
+      <div>
+        <div class="info-item-label">Lieu</div>
+        <div class="info-item-value">Garage Pasture</div>
+      </div>
+      <div>
+        <div class="info-item-label">Réservation avant le</div>
+        <div class="info-item-value">31 mars 2026</div>
+      </div>
+      <div>
+        <div class="info-item-label">Dress code</div>
+        <div class="info-item-value">Chic &amp; Bleu</div>
+      </div>
+      <div>
+        <div class="info-item-label">Inclus</div>
+        <div class="info-item-value">Entrée + Repas</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="article-divider">
+
+  <!-- ── SECTION 2 : TARIFS ── -->
+  <div class="article-section">
+    <div class="article-section-label">Tarifs</div>
+    <h2 class="article-section-title">Entrée <b>+ Repas</b> inclus</h2>
+
+    <div class="tarifs-grid">
+      <div class="tarif-card">
+        <div class="tarif-label">Joueuses du club</div>
+        <div class="tarif-price">20 <span>€</span></div>
+      </div>
+      <div class="tarif-card">
+        <div class="tarif-label">Adultes (+12 ans)</div>
+        <div class="tarif-price">25 <span>€</span></div>
+      </div>
+      <div class="tarif-card">
+        <div class="tarif-label">Enfants (8–12 ans)</div>
+        <div class="tarif-price">10 <span>€</span></div>
+      </div>
+      <div class="tarif-card free">
+        <div class="tarif-label">Moins de 8 ans</div>
+        <div class="tarif-price">Gratuit</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="article-divider">
+
+  <!-- ── SECTION 3 : INSCRIPTION ── -->
+  <div class="article-section">
+    <div class="article-section-label">Inscription</div>
+    <h2 class="article-section-title">Réservez votre <b>place</b></h2>
+
+    <p class="article-text">
+      La réservation est <strong>obligatoire avant le 31 mars 2026</strong>. Les places étant limitées pour garantir la convivialité de cet événement, ne remettez pas à demain !
+    </p>
+
+    <a class="cta-inscription" href="https://docs.google.com/forms/d/e/1FAIpQLSeus9GlhdQb97ePxo_Pysx9z3X7chrPNM6cLajdRj9RW_Pf3A/viewform" target="_blank" rel="noopener noreferrer">
+      Je réserve ma place →
+    </a>
+  </div>
+
+</div><!-- /article-wrap -->
+
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-brand-name">Tchalou <em>Volley</em></div>
+      <p class="ft-tagline">Club de volley féminin basé à Thuillies (Hainaut), évoluant en LigA nationale — Beobank Arena.</p>
+      <div class="socials-row">
+        <a class="soc" href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" aria-label="Facebook Tchalou Volley">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="club.html">Le Club</a></li>
+        <li><a href="equipe-liga.html">LigA</a></li>
+        <li><a href="calendrier.html">Calendrier</a></li>
+        <li><a href="news-semaine.html">News de la semaine</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Les &Eacute;quipes</h5>
+      <ul>
+        <li><a href="equipe-nationale2.html">Nationale 2</a></li>
+        <li><a href="equipe-nationale3.html">Nationale 3</a></li>
+        <li><a href="equipe-promotion.html">Promotion</a></li>
+        <li><a href="equipe-provinciale2.html">Provinciale 2</a></li>
+        <li><a href="equipe-provinciale4a.html">Provinciale 4 A</a></li>
+        <li><a href="equipe-provinciale4b.html">Provinciale 4 B</a></li>
+        <li><a href="equipe-provinciale4c.html">Provinciale 4 C</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Suivez-nous</h5>
+      <ul>
+        <li><a href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="business.html">Business</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>&copy; 2025&ndash;2026 Tchalou <em>Volley</em> &mdash; Beobank Arena, Thuillies</span>
+    <a href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" style="color:var(--muted);transition:.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">facebook.com/tchalou</a>
+  </div>
+</footer>
+
+<script src="assets/data.js?v=3"></script>
+<script>
+  initNav();
+  initDropdowns();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home — Tchalou Volley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body data-page="home">
+
+<nav id="nav">
+  <a class="nav-brand" href="index.html">
+    <img src="images/logo-header.png" alt="Tchalou Volley" style="height:44px;width:auto;object-fit:contain;display:block;">
+  </a>
+  <ul class="nav-menu">
+    <li><a data-page="home" href="index.html">Home</a></li>
+    <li><a data-page="club" href="club.html">Le Club</a></li>
+    <li class="nav-dropdown">
+      <a data-page="liga" href="equipe-liga.html" class="nav-dropdown-toggle">LigA <span class="nav-arrow">›</span></a>
+      <ul class="nav-submenu nav-submenu--liga">
+        <li><a href="calendrier.html">📅 Calendrier &amp; Résultats</a></li>
+        <li><a href="equipe-liga.html">👥 L&apos;équipe</a></li>
+      </ul>
+    </li>
+    <li class="nav-dropdown">
+      <a data-page="equipes" href="#" class="nav-dropdown-toggle">Les équipes <span class="nav-arrow">›</span></a>
+      <ul class="nav-submenu">
+        <li><a href="equipe-nationale2.html">Nationale 2</a></li>
+        <li><a href="equipe-nationale3.html">Nationale 3</a></li>
+        <li><a href="equipe-promotion.html">Promotion</a></li>
+        <li><a href="equipe-provinciale2.html">Provinciale 2</a></li>
+        <li><a href="equipe-provinciale4a.html">Provinciale 4 A</a></li>
+        <li><a href="equipe-provinciale4b.html">Provinciale 4 B</a></li>
+        <li><a href="equipe-provinciale4c.html">Provinciale 4 C</a></li>
+      </ul>
+    </li>
+    <li><a data-page="news" href="news-semaine.html">News</a></li>
+    <li><a data-page="sponsors" href="business.html">Business</a></li>
+    <li><a data-page="contact" href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <a class="nav-fb" href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" aria-label="Facebook Tchalou Volley">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  </a>
+</nav>
+
+<div class="page active">
+<!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-label">Saison 2025 – 2026</div>
+      <h1 class="hero-title">Tchalou<br>Volleyball<br>Club</h1>
+      <p class="hero-sub">Chapelle-lez-Herlaimont · Lotto Volley League<br>CEV Challenge Cup 2026</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold btn-lg" href="match.html">Prochain match</a>
+        <a class="btn btn-ghost btn-lg" href="#actualites">Actualités</a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-inner" id="tickerInner">
+      <span class="tick"><span class="tick-sep"></span>Chargement...</span>
+    </div>
+  </div>
+
+  <!-- Quick tiles -->
+  <div class="qtiles">
+    <a class="qt" href="https://watch.lottovolleyleague.be/Women" target="_blank">
+      <img src="images/live.png" alt="Suivez nos matchs en LIVE">
+    </a>
+    <a class="qt" href="https://lottovolleyleague.be/fr/live-score" target="_blank">
+      <img src="images/livescore.png" alt="Live Score">
+    </a>
+    <a class="qt" href="https://lottovolleyleague.be/fr/calendrier-ligue-dames" target="_blank">
+      <img src="images/calendrier.png" alt="Calendrier Ligue Dames">
+    </a>
+    <a class="qt" href="https://lottovolleyleague.be/fr/classement-ligue-dames" target="_blank">
+      <img src="images/classement.png" alt="Classement Ligue Dames">
+    </a>
+  </div>
+
+  <!-- ── Prochain Match ── -->
+  <section id="match-home" class="match-section">
+    <div class="section-container">
+      <div id="nextMatchCard" class="nm-card"></div>
+    </div>
+  </section>
+
+  <!-- ── Prochain match Playoff ───────────────────── -->
+  <section id="nextPlayoffCard" class="po-nm-section"></section>
+
+
+<!-- ── Bannière victoire ────────────────────────────── -->
+<a href="news-smash-glam.html" class="victory-banner">
+  <div class="victory-banner-inner">
+    <div class="victory-banner-left">
+      <span class="victory-banner-tag">Événement · Fin de Saison</span>
+      <div class="victory-banner-score">Smash <span>&amp;</span> Glam</div>
+      <div class="victory-banner-sets">Garage Pasture &nbsp;·&nbsp; Réservation avant le 31 mars</div>
+    </div>
+    <div class="victory-banner-right">
+      <div class="victory-banner-title">Le Gala de Tchalou !</div>
+      <div class="victory-banner-sub">Dress code : Chic &amp; Bleu · Places limitées</div>
+      <span class="victory-banner-btn">Réserver ma place →</span>
+    </div>
+  </div>
+</a>
+
+<!-- ── Actualités ──────────────────────────────────── -->
+<section id="actualites" class="news-section">
+  <div class="news-inner">
+    <div class="news-layout">
+      <div id="newsFeatured"></div>
+      <div class="news-right">
+        <div class="s-eyebrow">Actualités</div>
+        <h2 class="s-h1">Les dernières <b>News</b></h2>
+        <div id="newsGrid" class="news-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Nos Équipes ─────────────────────────────────── -->
+<section class="teams-section">
+  <div class="teams-inner">
+    <div class="s-eyebrow">Saison 2025 – 2026</div>
+    <h2 class="s-h1">Nos <b>Équipes</b></h2>
+
+    <!-- Équipe phare -->
+    <a href="equipe-liga.html" class="team-featured">
+      <div class="team-featured-badge">LigA</div>
+      <div class="team-featured-body">
+        <div class="team-featured-league">Lotto Volley League · Division 1A</div>
+        <div class="team-featured-name">CapitalatWork BAO Tchalou</div>
+        <div class="team-featured-extra">CEV Challenge Cup 2026</div>
+      </div>
+      <span class="team-arrow">&#8594;</span>
+    </a>
+
+    <!-- Grille des autres équipes -->
+    <div class="teams-grid">
+      <a href="equipe-nationale2.html" class="team-card">
+        <div class="team-card-level">Nationale</div>
+        <div class="team-card-name">Nationale 2</div>
+      </a>
+      <a href="equipe-nationale3.html" class="team-card">
+        <div class="team-card-level">Nationale</div>
+        <div class="team-card-name">Nationale 3</div>
+      </a>
+      <a href="equipe-promotion.html" class="team-card">
+        <div class="team-card-level">Promotion</div>
+        <div class="team-card-name">Promotion</div>
+      </a>
+      <a href="equipe-provinciale2.html" class="team-card">
+        <div class="team-card-level">Provinciale</div>
+        <div class="team-card-name">Provinciale 2</div>
+      </a>
+      <a href="equipe-provinciale4a.html" class="team-card">
+        <div class="team-card-level">Provinciale</div>
+        <div class="team-card-name">Provinciale 4 A</div>
+      </a>
+      <a href="equipe-provinciale4b.html" class="team-card">
+        <div class="team-card-level">Provinciale</div>
+        <div class="team-card-name">Provinciale 4 B</div>
+      </a>
+      <a href="equipe-provinciale4c.html" class="team-card">
+        <div class="team-card-level">Provinciale</div>
+        <div class="team-card-name">Provinciale 4 C</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Magazine ────────────────────────────────────── -->
+<section class="mag-section">
+  <div class="mag-inner">
+    <div class="mag-text">
+      <div class="s-eyebrow">Magazine du club</div>
+      <h2 class="mag-title">Tchalou<br>Magazine <b>#4</b></h2>
+      <p class="mag-desc">Retrouvez toute l'actualité du club, les interviews, les coulisses et bien plus dans notre magazine officiel — édition décembre 2024.</p>
+      <div class="mag-actions">
+        <a class="btn btn-gold" href="PDF/Tchalou-magazine-4-decembre-2024.pdf" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Télécharger le PDF
+        </a>
+        <a class="btn btn-ghost" href="PDF/Tchalou-magazine-4-decembre-2024.pdf" target="_blank">Lire en ligne</a>
+      </div>
+    </div>
+    <a class="mag-cover" href="PDF/Tchalou-magazine-4-decembre-2024.pdf" target="_blank">
+      <div class="mag-cover-inner">
+        <img src="images/magazine-cover.jpg" alt="Tchalou Magazine #4 — Décembre 2024">
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ── Bandeau sponsors ───────────────────────────── -->
+<div class="sp-carousel-wrap">
+  <div class="sp-carousel-track" id="spTrack">
+    <div class="sp-carousel-slide"><img src="images/sponsors/CAW_logo_RGB.jpg" alt="Capital at Work"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/lotto-logo.png" alt="Lotto"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/Magifer.jpg" alt="Magifer"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/BeONE_logo.png" alt="Be ONE Digital"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/Bogaert.jpg" alt="Bogaert AET"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/Logo-My-Engineering-V2.jpg" alt="My Engineering"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/Pasture.jpg" alt="Garage Pasture"></div>
+    <!-- duplicate for seamless loop -->
+    <div class="sp-carousel-slide"><img src="images/sponsors/CAW_logo_RGB.jpg" alt="Capital at Work"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/lotto-logo.png" alt="Lotto"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/Magifer.jpg" alt="Magifer"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/BeONE_logo.png" alt="Be ONE Digital"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/Bogaert.jpg" alt="Bogaert AET"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/Logo-My-Engineering-V2.jpg" alt="My Engineering"></div>
+    <div class="sp-carousel-slide"><img src="images/sponsors/Pasture.jpg" alt="Garage Pasture"></div>
+  </div>
+</div>
+
+</div><!-- /page-home -->
+
+<!-- ═══════════════════════════════════════
+     PAGE — LE CLUB
+════════════════════════════════════════ -->
+<div class="page"
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    buildNextMatchCard();
+    buildNextPlayoffCard();
+    buildLastMatchBar();
+    buildNewsSection();
+    var bar = document.getElementById('lastMatchBar');
+    if (bar) bar.style.display = '';
+  });
+</script>
+
+<script src="assets/data.js?v=4"></script>
+<script>
+  initNav();
+  initDropdowns();
+  initTicker();
+  initReveal();
+</script>
+
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-brand-name">Tchalou <em>Volley</em></div>
+      <p class="ft-tagline">Club de volley féminin basé à Thuillies (Hainaut), évoluant en LigA nationale — Beobank Arena.</p>
+      <div class="socials-row">
+        <a class="soc" href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" aria-label="Facebook Tchalou Volley">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="club.html">Le Club</a></li>
+        <li><a href="equipe-liga.html">LigA</a></li>
+        <li><a href="calendrier.html">Calendrier</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Les &Eacute;quipes</h5>
+      <ul>
+        <li><a href="equipe-nationale2.html">Nationale 2</a></li>
+        <li><a href="equipe-nationale3.html">Nationale 3</a></li>
+        <li><a href="equipe-promotion.html">Promotion</a></li>
+        <li><a href="equipe-provinciale2.html">Provinciale 2</a></li>
+        <li><a href="equipe-provinciale4a.html">Provinciale 4 A</a></li>
+        <li><a href="equipe-provinciale4b.html">Provinciale 4 B</a></li>
+        <li><a href="equipe-provinciale4c.html">Provinciale 4 C</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Suivez-nous</h5>
+      <ul>
+        <li><a href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="business.html">Business</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>&copy; 2025&ndash;2026 Tchalou <em>Volley</em> &mdash; Beobank Arena, Thuillies</span>
+    <a href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" style="color:var(--muted);transition:.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">facebook.com/tchalou</a>
+  </div>
+</footer>
+
+</body>
+</html>

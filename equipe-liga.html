@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LigA (Division 1A) — Tchalou Volley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<style>
+/* ── LIGA ROSTER PAGE ── */
+.liga-hero{
+  position:relative;background:linear-gradient(135deg,#010E2A 0%,#012060 100%);
+  padding:80px 0 56px;border-bottom:1px solid var(--border);
+  text-align:center;
+}
+.liga-hero-eyebrow{
+  font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-bottom:16px;
+}
+.liga-hero-eyebrow::before,.liga-hero-eyebrow::after{
+  content:'';width:32px;height:1px;background:var(--gold);opacity:.5;
+}
+.liga-hero-title{
+  font-family:'Oswald',sans-serif;font-weight:700;
+  font-size:clamp(48px,7vw,80px);color:#fff;line-height:1;
+  margin:0 0 10px;
+}
+.liga-hero-title span{color:var(--gold)}
+.liga-hero-sub{
+  font-size:13px;color:rgba(255,255,255,.45);
+  letter-spacing:2px;text-transform:uppercase;
+  font-family:'Oswald',sans-serif;
+}
+
+/* ── FILTER TABS ── */
+.roster-filters{
+  display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;
+  padding:40px 24px 0;
+}
+.rf-btn{
+  font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;padding:8px 20px;
+  border:1px solid var(--border);border-radius:2px;
+  background:transparent;color:rgba(255,255,255,.5);
+  cursor:pointer;transition:.2s;
+}
+.rf-btn:hover{border-color:var(--gold);color:var(--gold)}
+.rf-btn.active{
+  background:var(--gold);border-color:var(--gold);
+  color:#010E2A;font-weight:600;
+}
+
+/* ── POSITION COLOR DOTS ── */
+.pos-dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  margin-right:5px;vertical-align:middle;flex-shrink:0;
+}
+.pos-color-MB{background:#4A90D9}
+.pos-color-WS{background:var(--gold)}
+.pos-color-OP{background:#C060E0}
+.pos-color-S {background:#2EC986}
+.pos-color-L {background:#E05050}
+
+/* ── ROSTER GRID ── */
+.roster-section{
+  max-width:1200px;margin:0 auto;
+  padding:32px 24px 80px;
+}
+.roster-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:16px;
+}
+
+/* ── PLAYER CARD ── */
+.rc{
+  position:relative;
+  background:linear-gradient(160deg,#010E2A 0%,#012060 100%);
+  border:1px solid var(--border);border-radius:var(--r);
+  padding:28px 20px 22px;
+  overflow:hidden;
+  transition:border-color .2s, transform .2s;
+}
+.rc:hover{border-color:rgba(212,175,55,.4);transform:translateY(-3px)}
+.rc::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(212,175,55,.04) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+/* big jersey number watermark */
+.rc-num{
+  font-family:'Oswald',sans-serif;font-weight:700;
+  font-size:72px;line-height:1;
+  color:rgba(255,255,255,.04);
+  position:absolute;top:-4px;right:8px;
+  pointer-events:none;user-select:none;
+}
+
+/* jersey badge top-left */
+.rc-badge{
+  font-family:'Oswald',sans-serif;font-weight:700;
+  font-size:13px;color:var(--gold);
+  border:1px solid rgba(212,175,55,.35);
+  border-radius:2px;display:inline-block;
+  padding:2px 8px;margin-bottom:18px;
+  letter-spacing:1px;
+}
+
+.rc-lastname{
+  font-family:'Oswald',sans-serif;font-weight:700;
+  font-size:16px;color:#fff;text-transform:uppercase;
+  line-height:1.1;
+}
+.rc-firstname{
+  font-family:'Oswald',sans-serif;font-weight:400;
+  font-size:14px;color:rgba(255,255,255,.55);
+  text-transform:uppercase;margin-bottom:14px;
+}
+
+.rc-pos{
+  display:flex;align-items:center;
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.5);font-family:'Oswald',sans-serif;
+  margin-bottom:14px;
+}
+
+.rc-stats{
+  display:flex;gap:16px;
+  border-top:1px solid rgba(255,255,255,.07);
+  padding-top:12px;
+  margin-top:4px;
+}
+.rc-stat{text-align:center}
+.rc-stat-val{
+  font-family:'Oswald',sans-serif;font-weight:600;
+  font-size:17px;color:#fff;line-height:1;
+}
+.rc-stat-lbl{
+  font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.35);margin-top:3px;
+}
+
+/* hidden when filtered out */
+.rc.hidden{display:none}
+
+/* ── STATS BAR ── */
+.roster-summary{
+  display:flex;flex-wrap:wrap;gap:24px;
+  justify-content:center;
+  padding:0 24px 8px;
+  max-width:1200px;margin:0 auto;
+}
+.rs-stat{text-align:center}
+.rs-val{
+  font-family:'Oswald',sans-serif;font-weight:700;
+  font-size:32px;color:var(--gold);line-height:1;
+}
+.rs-lbl{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-top:4px;
+}
+.rs-sep{width:1px;background:var(--border);align-self:stretch}
+
+@media(max-width:600px){
+  .roster-grid{grid-template-columns:repeat(2,1fr)}
+  .liga-hero{padding:60px 20px 40px}
+}
+@media(max-width:380px){
+  .roster-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body data-page="liga">
+
+<nav id="nav">
+  <a class="nav-brand" href="index.html">
+    <img src="images/logo-header.png" alt="Tchalou Volley" style="height:44px;width:auto;object-fit:contain;display:block;">
+  </a>
+  <ul class="nav-menu">
+    <li><a data-page="home" href="index.html">Home</a></li>
+    <li><a data-page="club" href="club.html">Le Club</a></li>
+    <li class="nav-dropdown">
+      <a data-page="liga" href="equipe-liga.html" class="nav-dropdown-toggle">LigA <span class="nav-arrow">›</span></a>
+      <ul class="nav-submenu nav-submenu--liga">
+        <li><a href="calendrier.html">📅 Calendrier &amp; Résultats</a></li>
+        <li><a href="equipe-liga.html">👥 L&apos;équipe</a></li>
+      </ul>
+    </li>
+    <li class="nav-dropdown">
+      <a data-page="equipes" href="#" class="nav-dropdown-toggle">Les équipes <span class="nav-arrow">›</span></a>
+      <ul class="nav-submenu">
+        <li><a href="equipe-nationale2.html">Nationale 2</a></li>
+        <li><a href="equipe-nationale3.html">Nationale 3</a></li>
+        <li><a href="equipe-promotion.html">Promotion</a></li>
+        <li><a href="equipe-provinciale2.html">Provinciale 2</a></li>
+        <li><a href="equipe-provinciale4a.html">Provinciale 4 A</a></li>
+        <li><a href="equipe-provinciale4b.html">Provinciale 4 B</a></li>
+        <li><a href="equipe-provinciale4c.html">Provinciale 4 C</a></li>
+      </ul>
+    </li>
+    <li><a data-page="news" href="news-semaine.html">News</a></li>
+    <li><a data-page="sponsors" href="business.html">Business</a></li>
+    <li><a data-page="contact" href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <a class="nav-fb" href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" aria-label="Facebook Tchalou Volley">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  </a>
+</nav>
+
+<div class="page active">
+<div style="height:62px"></div>
+
+  <!-- ── HERO ── -->
+  <div class="liga-hero">
+    <div class="liga-hero-eyebrow">Saison 2025–2026</div>
+    <h1 class="liga-hero-title">Lig<span>A</span></h1>
+    <div class="liga-hero-sub">Division 1A — L'effectif</div>
+  </div>
+
+  <!-- ── SUMMARY STATS ── -->
+  <div class="roster-summary" style="padding-top:36px">
+    <div class="rs-stat"><div class="rs-val">17</div><div class="rs-lbl">Joueuses</div></div>
+    <div class="rs-sep"></div>
+    <div class="rs-stat"><div class="rs-val">5</div><div class="rs-lbl">Setters</div></div>
+    <div class="rs-sep"></div>
+    <div class="rs-stat"><div class="rs-val">3</div><div class="rs-lbl">Middle-blockers</div></div>
+    <div class="rs-sep"></div>
+    <div class="rs-stat"><div class="rs-val">3</div><div class="rs-lbl">Wing-spikers</div></div>
+    <div class="rs-sep"></div>
+    <div class="rs-stat"><div class="rs-val">2</div><div class="rs-lbl">Opposites</div></div>
+    <div class="rs-sep"></div>
+    <div class="rs-stat"><div class="rs-val">4</div><div class="rs-lbl">Liberos</div></div>
+  </div>
+
+  <!-- ── FILTER TABS ── -->
+  <div class="roster-filters">
+    <button class="rf-btn active" data-pos="all">Toutes</button>
+    <button class="rf-btn" data-pos="MB"><span class="pos-dot pos-color-MB"></span>Middle-blocker</button>
+    <button class="rf-btn" data-pos="WS"><span class="pos-dot pos-color-WS"></span>Wing-spiker</button>
+    <button class="rf-btn" data-pos="OP"><span class="pos-dot pos-color-OP"></span>Opposite</button>
+    <button class="rf-btn" data-pos="S"><span class="pos-dot pos-color-S"></span>Setter</button>
+    <button class="rf-btn" data-pos="L"><span class="pos-dot pos-color-L"></span>Libero</button>
+  </div>
+
+  <!-- ── ROSTER GRID ── -->
+  <div class="roster-section">
+    <div class="roster-grid" id="roster">
+
+      <!-- #1 HUMBLET Charline — Middle-blocker -->
+      <div class="rc" data-pos="MB">
+        <div class="rc-num">1</div>
+        <div class="rc-badge">#1</div>
+        <div class="rc-lastname">Humblet</div>
+        <div class="rc-firstname">Charline</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-MB"></span>Middle-blocker</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">182</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2000</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #2 HUBEAU Manon — Libero -->
+      <div class="rc" data-pos="L">
+        <div class="rc-num">2</div>
+        <div class="rc-badge">#2</div>
+        <div class="rc-lastname">Hubeau</div>
+        <div class="rc-firstname">Manon</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-L"></span>Libero</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">169</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2003</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #3 GORIS Stien — Wing-spiker -->
+      <div class="rc" data-pos="WS">
+        <div class="rc-num">3</div>
+        <div class="rc-badge">#3</div>
+        <div class="rc-lastname">Goris</div>
+        <div class="rc-firstname">Stien</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-WS"></span>Wing-spiker</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">185</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2001</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #4 RADOVIC Tea — Wing-spiker -->
+      <div class="rc" data-pos="WS">
+        <div class="rc-num">4</div>
+        <div class="rc-badge">#4</div>
+        <div class="rc-lastname">Radovic</div>
+        <div class="rc-firstname">Tea</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-WS"></span>Wing-spiker</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">189</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2007</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #5 LELONG Léa — Middle-blocker -->
+      <div class="rc" data-pos="MB">
+        <div class="rc-num">5</div>
+        <div class="rc-badge">#5</div>
+        <div class="rc-lastname">Lelong</div>
+        <div class="rc-firstname">Léa</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-MB"></span>Middle-blocker</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">183</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2004</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #6 NATICCHI Clara — Wing-spiker -->
+      <div class="rc" data-pos="WS">
+        <div class="rc-num">6</div>
+        <div class="rc-badge">#6</div>
+        <div class="rc-lastname">Naticchi</div>
+        <div class="rc-firstname">Clara</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-WS"></span>Wing-spiker</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">180</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2005</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #8 ILIEVA Mila — Middle-blocker -->
+      <div class="rc" data-pos="MB">
+        <div class="rc-num">8</div>
+        <div class="rc-badge">#8</div>
+        <div class="rc-lastname">Ilieva</div>
+        <div class="rc-firstname">Mila</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-MB"></span>Middle-blocker</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">182</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2002</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #9 DIGRINOVA Daniela — Libero -->
+      <div class="rc" data-pos="L">
+        <div class="rc-num">9</div>
+        <div class="rc-badge">#9</div>
+        <div class="rc-lastname">Digrinova</div>
+        <div class="rc-firstname">Daniela</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-L"></span>Libero</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">168</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2000</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #10 D'HONDT Justine — Opposite -->
+      <div class="rc" data-pos="OP">
+        <div class="rc-num">10</div>
+        <div class="rc-badge">#10</div>
+        <div class="rc-lastname">D'Hondt</div>
+        <div class="rc-firstname">Justine</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-OP"></span>Opposite</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">180</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">1999</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #11 REKNERE Elza — Setter -->
+      <div class="rc" data-pos="S">
+        <div class="rc-num">11</div>
+        <div class="rc-badge">#11</div>
+        <div class="rc-lastname">Reknere</div>
+        <div class="rc-firstname">Elza</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-S"></span>Setter</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">175</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2002</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #12 IRIGARAY Louise — Libero -->
+      <div class="rc" data-pos="L">
+        <div class="rc-num">12</div>
+        <div class="rc-badge">#12</div>
+        <div class="rc-lastname">Irigaray</div>
+        <div class="rc-firstname">Louise</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-L"></span>Libero</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">173</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2009</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #13 VAN GEERTRUYDEN Lien — Setter -->
+      <div class="rc" data-pos="S">
+        <div class="rc-num">13</div>
+        <div class="rc-badge">#13</div>
+        <div class="rc-lastname">Van Geertruyden</div>
+        <div class="rc-firstname">Lien</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-S"></span>Setter</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">182</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2001</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #14 KUNIKOVA Katerina — Opposite -->
+      <div class="rc" data-pos="OP">
+        <div class="rc-num">14</div>
+        <div class="rc-badge">#14</div>
+        <div class="rc-lastname">Kunikova</div>
+        <div class="rc-firstname">Katerina</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-OP"></span>Opposite</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">180</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2001</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #15 MUSCETTI Eleonora — Setter -->
+      <div class="rc" data-pos="S">
+        <div class="rc-num">15</div>
+        <div class="rc-badge">#15</div>
+        <div class="rc-lastname">Muscetti</div>
+        <div class="rc-firstname">Eleonora</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-S"></span>Setter</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">180</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2002</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #16 BLAIRON Agata — Setter -->
+      <div class="rc" data-pos="S">
+        <div class="rc-num">16</div>
+        <div class="rc-badge">#16</div>
+        <div class="rc-lastname">Blairon</div>
+        <div class="rc-firstname">Agata</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-S"></span>Setter</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">177</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">1991</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #17 JOSEVSKI Léa — Setter -->
+      <div class="rc" data-pos="S">
+        <div class="rc-num">17</div>
+        <div class="rc-badge">#17</div>
+        <div class="rc-lastname">Josevski</div>
+        <div class="rc-firstname">Léa</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-S"></span>Setter</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">177</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2008</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+      <!-- #18 DELHELLE Léa — Libero -->
+      <div class="rc" data-pos="L">
+        <div class="rc-num">18</div>
+        <div class="rc-badge">#18</div>
+        <div class="rc-lastname">Delhelle</div>
+        <div class="rc-firstname">Léa</div>
+        <div class="rc-pos"><span class="pos-dot pos-color-L"></span>Libero</div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-val">170</div><div class="rc-stat-lbl">cm</div></div>
+          <div class="rc-stat"><div class="rc-stat-val">2005</div><div class="rc-stat-lbl">Naissance</div></div>
+        </div>
+      </div>
+
+    </div><!-- /roster-grid -->
+  </div><!-- /roster-section -->
+
+</div><!-- /page -->
+
+<script src="assets/data.js?v=2"></script>
+<script>
+  initNav();
+  initDropdowns();
+
+  /* Position filter */
+  const btns  = document.querySelectorAll('.rf-btn');
+  const cards = document.querySelectorAll('.rc');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const pos = btn.dataset.pos;
+      cards.forEach(card => {
+        if(pos === 'all' || card.dataset.pos === pos){
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-brand-name">Tchalou <em>Volley</em></div>
+      <p class="ft-tagline">Club de volley féminin basé à Thuillies (Hainaut), évoluant en LigA nationale — Beobank Arena.</p>
+      <div class="socials-row">
+        <a class="soc" href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" aria-label="Facebook Tchalou Volley">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="club.html">Le Club</a></li>
+        <li><a href="equipe-liga.html">LigA</a></li>
+        <li><a href="calendrier.html">Calendrier</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Les &Eacute;quipes</h5>
+      <ul>
+        <li><a href="equipe-nationale2.html">Nationale 2</a></li>
+        <li><a href="equipe-nationale3.html">Nationale 3</a></li>
+        <li><a href="equipe-promotion.html">Promotion</a></li>
+        <li><a href="equipe-provinciale2.html">Provinciale 2</a></li>
+        <li><a href="equipe-provinciale4a.html">Provinciale 4 A</a></li>
+        <li><a href="equipe-provinciale4b.html">Provinciale 4 B</a></li>
+        <li><a href="equipe-provinciale4c.html">Provinciale 4 C</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Suivez-nous</h5>
+      <ul>
+        <li><a href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="business.html">Business</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>&copy; 2025&ndash;2026 Tchalou <em>Volley</em> &mdash; Beobank Arena, Thuillies</span>
+    <a href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" style="color:var(--muted);transition:.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">facebook.com/tchalou</a>
+  </div>
+</footer>
+
+</body>
+</html>

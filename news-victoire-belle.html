@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>En demi-finale ! Victoire 3-0 face à Charleroi — Tchalou Volley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<style>
+/* ── ARTICLE PAGE ── */
+.article-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 100px 32px 80px;
+}
+
+.article-hero {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 40px;
+  margin-bottom: 48px;
+}
+.article-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.article-tag {
+  font-family: 'Oswald', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(238,213,42,.1);
+  border: 1px solid rgba(238,213,42,.25);
+  border-radius: 2px;
+  padding: 4px 12px;
+}
+.article-date {
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.article-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 5vw, 52px);
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.article-title b { color: var(--gold); }
+.article-lead {
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.75);
+  max-width: 680px;
+}
+
+.article-img-main {
+  width: 100%;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  display: block;
+  margin-bottom: 48px;
+}
+
+.article-section {
+  margin-bottom: 56px;
+}
+.article-section-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.article-section-label::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.article-section-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.article-section-title b { color: var(--gold); }
+.article-text {
+  font-size: 14.5px;
+  color: rgba(255,255,255,.75);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.article-text strong { color: var(--white); font-weight: 600; }
+
+.article-img {
+  width: 100%;
+  border-radius: var(--r);
+  border: 1px solid var(--border);
+  display: block;
+  margin: 28px 0;
+}
+.article-img-caption {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: -18px;
+  margin-bottom: 28px;
+  font-style: italic;
+}
+
+/* Score hero */
+.score-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--r);
+  padding: 20px 28px;
+  margin: 24px 0;
+}
+.score-hero-teams {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex: 1;
+}
+.score-hero-teams span { color: var(--gold); }
+.score-hero-result {
+  font-family: 'Oswald', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.score-hero-sets {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* Agenda bloc */
+.agenda-bloc {
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 28px 28px 20px;
+  margin-top: 20px;
+}
+.agenda-day {
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  margin-top: 16px;
+}
+.agenda-day:first-child { margin-top: 0; }
+.agenda-match {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,.8);
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+.agenda-match:last-child { border-bottom: none; }
+.agenda-time {
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 44px;
+}
+.agenda-sep { color: var(--muted); font-size: 11px; }
+
+.article-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 52px 0;
+}
+
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 36px;
+  transition: color .2s;
+}
+.article-back:hover { color: var(--gold); }
+
+/* Phase 2 highlight box */
+.phase2-box {
+  background: linear-gradient(135deg, rgba(1,56,159,.25) 0%, rgba(1,14,42,.6) 100%);
+  border: 1px solid rgba(238,213,42,.3);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--r);
+  padding: 28px 32px;
+  margin: 28px 0;
+}
+.phase2-box-title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+.phase2-match {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.phase2-match:last-child { border-bottom: none; }
+.phase2-date {
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+  min-width: 80px;
+}
+.phase2-detail {
+  font-size: 13.5px;
+  color: rgba(255,255,255,.85);
+  line-height: 1.5;
+}
+.phase2-detail strong { color: #fff; }
+.phase2-badge {
+  font-family: 'Oswald', sans-serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(238,213,42,.1);
+  border: 1px solid rgba(238,213,42,.25);
+  border-radius: 2px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .article-wrap { padding: 88px 20px 60px; }
+  .score-hero { flex-direction: column; gap: 12px; text-align: center; }
+  .score-hero-teams { font-size: 16px; }
+  .score-hero-result { font-size: 28px; }
+  .phase2-match { flex-wrap: wrap; gap: 8px; }
+}
+</style>
+</head>
+<body data-page="news">
+
+<nav id="nav">
+  <a class="nav-brand" href="index.html">
+    <img src="images/logo-header.png" alt="Tchalou Volley" style="height:44px;width:auto;object-fit:contain;display:block;">
+  </a>
+  <ul class="nav-menu">
+    <li><a data-page="home" href="index.html">Home</a></li>
+    <li><a data-page="club" href="club.html">Le Club</a></li>
+    <li class="nav-dropdown">
+      <a data-page="liga" href="equipe-liga.html" class="nav-dropdown-toggle">LigA <span class="nav-arrow">›</span></a>
+      <ul class="nav-submenu nav-submenu--liga">
+        <li><a href="calendrier.html">📅 Calendrier &amp; Résultats</a></li>
+        <li><a href="equipe-liga.html">👥 L&apos;équipe</a></li>
+      </ul>
+    </li>
+    <li class="nav-dropdown">
+      <a data-page="equipes" href="#" class="nav-dropdown-toggle">Les équipes <span class="nav-arrow">›</span></a>
+      <ul class="nav-submenu">
+        <li><a href="equipe-nationale2.html">Nationale 2</a></li>
+        <li><a href="equipe-nationale3.html">Nationale 3</a></li>
+        <li><a href="equipe-promotion.html">Promotion</a></li>
+        <li><a href="equipe-provinciale2.html">Provinciale 2</a></li>
+        <li><a href="equipe-provinciale4a.html">Provinciale 4 A</a></li>
+        <li><a href="equipe-provinciale4b.html">Provinciale 4 B</a></li>
+        <li><a href="equipe-provinciale4c.html">Provinciale 4 C</a></li>
+      </ul>
+    </li>
+    <li><a data-page="news" href="news-semaine.html">News</a></li>
+    <li><a data-page="sponsors" href="business.html">Business</a></li>
+    <li><a data-page="contact" href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <a class="nav-fb" href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" aria-label="Facebook Tchalou Volley">
+    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  </a>
+</nav>
+
+<div class="article-wrap">
+
+  <a class="article-back" href="index.html">← Retour à l'accueil</a>
+
+  <!-- ── HERO ── -->
+  <div class="article-hero">
+    <div class="article-eyebrow">
+      <span class="article-tag">Play-Offs · 1/4 de Finale</span>
+      <span class="article-date">18 mars 2026</span>
+    </div>
+    <h1 class="article-title">En <b>demi-finale !</b><br>Victoire 3-0 face à Charleroi</h1>
+    <p class="article-lead">
+      Victoire magistrale dans la belle du quart de finale ! Tchalou s'impose 3 sets à 0 face à Charleroi et se qualifie pour les demi-finales des Play-Offs Champion. La route vers la Finale et l'Europe se poursuit — <strong>Rêvons Ensemble !</strong>
+    </p>
+  </div>
+
+  <!-- ── PHOTO RÉSULTAT ── -->
+  <img src="images/news/victoire-belle-charleroi-3-0.png" alt="Résultat — Tchalou 3-0 Charleroi (25-23, 25-22, 25-18)" class="article-img-main">
+
+  <!-- ── SECTION 1 : LA BELLE ── -->
+  <div class="article-section">
+    <div class="article-section-label">Play-Offs Champion · La Belle</div>
+    <h2 class="article-section-title"><b>3-0</b> — Une belle soirée pour Tchalou !</h2>
+
+    <div class="score-hero">
+      <div class="score-hero-teams"><span>Tchalou</span> vs Charleroi</div>
+      <div>
+        <div class="score-hero-result">3 – 0</div>
+        <div class="score-hero-sets">25–23 &nbsp;|&nbsp; 25–22 &nbsp;|&nbsp; 25–18</div>
+      </div>
+    </div>
+
+    <p class="article-text">
+      Mercredi soir à la BEOBANK Arena de Thuillies, Tchalou a offert une <strong>soirée inoubliable</strong> à ses supporters. Dans cette belle décisive du 1/4 de finale face à Charleroi, les joueuses ont livré une performance de haut niveau pour s'imposer en 3 sets secs : <strong>25-23, 25-22, 25-18</strong>.
+    </p>
+    <p class="article-text">
+      Après avoir perdu le match aller à Charleroi (3-1) puis remporté le match retour à domicile (3-0), l'équipe a su faire la différence dans la rencontre la plus importante. Un mental d'acier, une cohésion collective remarquable et un soutien du public qui ont tout changé.
+    </p>
+    <p class="article-text">
+      Cette qualification est le fruit d'un travail acharné tout au long de la saison. Bravo à toutes les joueuses, au staff et à tous ceux qui ont fait le déplacement pour les soutenir !
+    </p>
+  </div>
+
+  <hr class="article-divider">
+
+  <!-- ── SECTION 2 : PHASE 2 ── -->
+  <div class="article-section">
+    <div class="article-section-label">La suite du parcours</div>
+    <h2 class="article-section-title">Phase 2 — <b>Les demi-finales</b> attendent</h2>
+
+    <img src="images/news/playoffs-phase2-bracket.png" alt="Tableau des Play-Offs — La route vers la Coupe d'Europe" class="article-img">
+    <p class="article-img-caption">Le tableau complet des Play-Offs Champion — La route vers la Coupe d'Europe</p>
+
+    <p class="article-text">
+      En remportant ce quart de finale, Tchalou accède à la <strong>Phase 2 des Play-Offs (1/2 Finale)</strong>. L'adversaire est connu : <strong>Asterix AVO Beveren</strong>, l'une des meilleures équipes du championnat.
+    </p>
+    <p class="article-text">
+      Deux matchs sont au programme de cette demi-finale :
+    </p>
+
+    <div class="phase2-box">
+      <div class="phase2-box-title">1/2 Finale — Phase 2</div>
+      <div class="phase2-match">
+        <span class="phase2-date">21 mars</span>
+        <div class="phase2-detail">
+          <strong>Tchalou vs Asterix AVO Beveren</strong><br>
+          BEOBANK Arena · Thuillies
+        </div>
+        <span class="phase2-badge">Domicile</span>
+      </div>
+      <div class="phase2-match">
+        <span class="phase2-date">28 mars</span>
+        <div class="phase2-detail">
+          <strong>Asterix AVO Beveren vs Tchalou</strong><br>
+          Topsporthal Meerminnen
+        </div>
+        <span class="phase2-badge">Déplacement</span>
+      </div>
+    </div>
+
+    <p class="article-text" style="margin-top:24px;">
+      L'enjeu est immense : les deux vainqueurs de cette phase se retrouveront en <strong>Finale</strong>, avec à la clé une place en <strong>Coupe d'Europe</strong> !
+    </p>
+  </div>
+
+  <hr class="article-divider">
+
+  <!-- ── SECTION 3 : AGENDA ── -->
+  <div class="article-section">
+    <div class="article-section-label">Agenda Play-Offs</div>
+    <h2 class="article-section-title">Les prochains <b>rendez-vous</b></h2>
+
+    <div class="agenda-bloc">
+      <div class="agenda-day">Samedi 21 mars 2026</div>
+      <div class="agenda-match">
+        <span class="agenda-time">20:00</span>
+        <span class="agenda-sep">//</span>
+        <span><strong>Tchalou vs Asterix Beveren</strong> &nbsp;—&nbsp; BEOBANK Arena · Thuillies &nbsp;<span class="article-tag" style="font-size:8px;padding:2px 8px">1/2 FINALE ALLER</span></span>
+      </div>
+      <div class="agenda-day">Samedi 28 mars 2026</div>
+      <div class="agenda-match">
+        <span class="agenda-time">20:00</span>
+        <span class="agenda-sep">//</span>
+        <span><strong>Asterix Beveren vs Tchalou</strong> &nbsp;—&nbsp; Topsporthal Meerminnen &nbsp;<span class="article-tag" style="font-size:8px;padding:2px 8px">1/2 FINALE RETOUR</span></span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /article-wrap -->
+
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-brand-name">Tchalou <em>Volley</em></div>
+      <p class="ft-tagline">Club de volley féminin basé à Thuillies (Hainaut), évoluant en LigA nationale — Beobank Arena.</p>
+      <div class="socials-row">
+        <a class="soc" href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" aria-label="Facebook Tchalou Volley">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="club.html">Le Club</a></li>
+        <li><a href="equipe-liga.html">LigA</a></li>
+        <li><a href="calendrier.html">Calendrier</a></li>
+        <li><a href="news-semaine.html">News de la semaine</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Les &Eacute;quipes</h5>
+      <ul>
+        <li><a href="equipe-nationale2.html">Nationale 2</a></li>
+        <li><a href="equipe-nationale3.html">Nationale 3</a></li>
+        <li><a href="equipe-promotion.html">Promotion</a></li>
+        <li><a href="equipe-provinciale2.html">Provinciale 2</a></li>
+        <li><a href="equipe-provinciale4a.html">Provinciale 4 A</a></li>
+        <li><a href="equipe-provinciale4b.html">Provinciale 4 B</a></li>
+        <li><a href="equipe-provinciale4c.html">Provinciale 4 C</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Suivez-nous</h5>
+      <ul>
+        <li><a href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="business.html">Business</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>&copy; 2025&ndash;2026 Tchalou <em>Volley</em> &mdash; Beobank Arena, Thuillies</span>
+    <a href="https://www.facebook.com/tchalou" target="_blank" rel="noopener noreferrer" style="color:var(--muted);transition:.2s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">facebook.com/tchalou</a>
+  </div>
+</footer>
+
+<script src="assets/data.js?v=4"></script>
+<script>
+  initNav();
+  initDropdowns();
+</script>
+
+</body>
+</html>

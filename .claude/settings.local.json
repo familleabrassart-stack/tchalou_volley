@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(python3:*)",
+      "Bash(pip3 install:*)",
+      "Bash(do:*)",
+      "WebFetch(domain:www.telesambre.be)",
+      "Bash(convert --version)",
+      "Bash(sips:*)",
+      "Bash(grep -l \"nav-menu\" \"/Users/huguesabrassart/Library/CloudStorage/GoogleDrive-familleabrassart@gmail.com/Mon disque/www.tchalou.be/tchalou-volley/\"*.html)",
+      "Bash(BASE=\"/Users/huguesabrassart/Library/CloudStorage/GoogleDrive-familleabrassart@gmail.com/Mon disque/www.tchalou.be/tchalou-volley\" grep -rl \"nav-menu\" \"$BASE\" --include=\"*.html\")",
+      "Bash(find '/Users/huguesabrassart/Library/CloudStorage/GoogleDrive-familleabrassart@gmail.com/Mon disque/www.tchalou.be/tchalou-volley' -type f -name *.json -o -name *.yml -o -name *.yaml -o -name *.config -o -name *.xml)",
+      "Bash(identify \"/Users/huguesabrassart/Library/CloudStorage/GoogleDrive-familleabrassart@gmail.com/Mon disque/www.tchalou.be/tchalou-volley/images/live.png\")"
+    ]
+  }
+}
